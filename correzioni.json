@@ -11,5 +11,6 @@
  "<br>Patient Liaison SHAPE<br>24&nbsp;ore su&nbsp;24</b>": "<br>Patient Liaison SHAPE</b>",
  "al pronto soccorso e durante il ricovero.</span>": "al pronto soccorso e durante il ricovero. Mons (HELORA Kennedy): 24&nbsp;ore su&nbsp;24. Soignies: dal lunedì al venerdì, 8:00 a 16:00.</span>",
  "Il numero del Patient Liaison<br>attivo 24 ore su 24<br>": "Mons (HELORA Kennedy): 24 ore su 24<br>Soignies: lun a ven, 8:00 a 16:00<br>",
- "Object.keys(CAL.g).concat(Object.keys(CAL.n)).filter(d=>d>=oggi&&d<lim).sort()": "[...new Set(Object.keys(CAL.g).concat(Object.keys(CAL.n)))].filter(d=>d>=oggi&&d<lim).sort()"
+ "Object.keys(CAL.g).concat(Object.keys(CAL.n)).filter(d=>d>=oggi&&d<lim).sort()": "[...new Set(Object.keys(CAL.g).concat(Object.keys(CAL.n)))].filter(d=>d>=oggi&&d<lim).sort()",
+ "href=\"https://www.doctena.be/en/practitioner/arnaud-baudoin\"": "href=\"https://www.doctena.be/en/specialty/dentist/arnaud-baudoin-95091\""
 }
