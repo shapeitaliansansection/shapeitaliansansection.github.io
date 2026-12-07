@@ -67,7 +67,9 @@ jobs:
                       vecchio_dom = urllib.parse.urlsplit(u).netloc.removeprefix("www.")
                       nuovo_dom = urllib.parse.urlsplit(fin).netloc.removeprefix("www.")
                       percorso = urllib.parse.urlsplit(fin).path.strip("/")
-                      if r2.status == 200 and vecchio_dom == nuovo_dom and percorso and fin != u and fin.startswith("https://") and not any(ch in fin for ch in '"<>` '):
+                      # solo caratteri sicuri: niente virgolette, apici, $, graffe o barre inverse, che dentro index.html potrebbero uscire dall'attributo o da un modello JavaScript
+                      sicuro = re.fullmatch(r"https://[A-Za-z0-9.]+(?:[A-Za-z0-9.-]*)(?::443)?/[A-Za-z0-9._~%/!*()+,;=:@?&#-]*", fin) is not None
+                      if r2.status == 200 and vecchio_dom == nuovo_dom and percorso and fin != u and sicuro:
                           aggiornati.append((u, fin))
                       else:
                           spostati.append((u, fin))
