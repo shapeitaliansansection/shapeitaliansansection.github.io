@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0nhcadBQvNvIyCETibn8t5EtWsJVqLO60qsQCHszEAU=' 'sha256-etWaSPXA4lo4A2APbj0iCAL9amAm33JYsG6+nyh6ohk=' 'sha256-yFS/NFCI3KjYnZ9P3xwgl0P2gyGbmZTS5qzEobF2BMo=' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0nhcadBQvNvIyCETibn8t5EtWsJVqLO60qsQCHszEAU=' 'sha256-etWaSPXA4lo4A2APbj0iCAL9amAm33JYsG6+nyh6ohk=' 'sha256-9rXAGMg9ONuZPHIovA9MFUPtJrZWyAd02CqNKpmS14I=' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <script>
 /* la scheda non si apre dentro la pagina di un altro sito (protezione contro il clickjacking) */
@@ -471,6 +471,11 @@ footer .copyr{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line
 .home3d:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
 .hometop{margin:2px 0 18px}
 .homeend{padding:22px 16px 10px}
+#stampa{display:none}
+@media print{body>*:not(#stampa){display:none!important}body{background:#fff!important}#stampa{display:block;font:10.5pt Arial,Helvetica,sans-serif;color:#000}
+#stampa .sh{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:4px;margin-bottom:8px}#stampa h3{font-size:11pt;margin:10px 0 3px}
+#stampa table{width:100%;border-collapse:collapse}#stampa td{border:1px solid #888;padding:3px 6px;vertical-align:top}#stampa .dq{width:45%}#stampa .dv{font-weight:bold}
+#stampa .pv{font-size:8pt;text-align:justify;margin-top:8px}#stampa .sf{display:flex;justify-content:space-between;margin-top:30px}@page{size:A4;margin:12mm}}
 </style>
 </head>
 <body>
@@ -501,17 +506,12 @@ footer .copyr{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line
     <div class="top"><span class="who">Sezione Sanitaria Italiana · SHAPE</span></div>
     <div class="hometop"><a class="home3d light" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg>Torna alla Home</a></div>
     <div class="hrow"><img class="logo" src="logo_sezione_sanitaria.jpg" alt="Logo della Sezione Sanitaria Italiana di SHAPE" width="104" height="104"><h1>Scheda contatti militari</h1></div>
-    <p class="lead">Riservata al personale militare italiano in servizio a SHAPE.<br>Compilala all'arrivo, e di nuovo se cambia qualcosa: bastano anche solo i dati nuovi.<br>Ci serve per contattarti e per tenere aggiornate le tue pratiche sanitarie.</p>
+    <p class="lead">Riservata al personale militare italiano in servizio a SHAPE.<br>Compilala all'arrivo, e di nuovo se cambia qualcosa: bastano anche solo i dati nuovi.<br>Alla fine stampala (o salvala in PDF), firmala e consegnala in Sezione, stanze 1B104 e 1B113.<br>La pagina non invia nulla in rete: i dati restano solo sul tuo dispositivo.</p>
   </header>
 
   <main id="contenuto">
   <form id="f" class="sheet" novalidate>
     <div class="hp" aria-hidden="true"><input type="text" name="sito" tabindex="-1" autocomplete="off"></div>
-
-    <fieldset><legend>Codice della Sezione</legend>
-      <label class="fl">Codice personale *<input name="codice" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="per esempio K7M2QX"></label>
-      <p class="hint">Il codice ti viene dato dalla Sezione Sanitaria insieme al link. Vale una sola volta e scade dopo 30 giorni.</p>
-    </fieldset>
 
     <fieldset><legend>Dati del militare</legend>
       <input type="hidden" name="categoria" value="Militare">
@@ -579,30 +579,18 @@ footer .copyr{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line
       <p><b>Titolare:</b> Ministero della Difesa, Via XX Settembre 8, 00187 Roma; le funzioni di titolare sono esercitate dallo Stato Maggiore della Difesa (D.M. 4 settembre 2024). Designato al trattamento: il Rappresentante Militare Italiano presso SHAPE (Ordine di Servizio SMD n. 87 del 12 ottobre 2026). Punto di contatto: Sezione Sanitaria, ITA NMR SHAPE, idshape.infermeria@smd.difesa.it. Responsabile della protezione dei dati (RPD) della Difesa: rpd@difesa.it, PEC rpd@postacert.difesa.it.</p>
       <p><b>Finalità:</b> i dati sono gestiti dalla Sezione Sanitaria per uso interno, per contattarti e gestire le pratiche sanitarie del personale militare italiano seguito dalla Sezione (idoneità, visite, comunicazioni) e per aggiornare l'elenco del personale. I dati della persona da avvisare servono solo a contattarla in caso di necessità: informala che li hai indicati.</p>
       <p><b>Base giuridica:</b> art. 6, par. 1, lett. e), del Regolamento; art. 2 ter del D.Lgs. 196/2003; D.Lgs. 66/2010 e D.P.R. 90/2010. Il trattamento non si fonda sul consenso. I campi con * servono a essere contattati dalla Sezione; gli altri sono facoltativi.</p>
-      <p><b>Modalità e destinatari:</b> i dati sono registrati in un foglio di lavoro Google gestito dalla Sezione (Google opera solo come fornitore del servizio), con accesso riservato al personale autorizzato della Sezione. Non sono ceduti a terzi né diffusi. La scheda si apre solo con il codice personale dato dalla Sezione: il codice, il tuo nominativo e la data di compilazione sono registrati per controllare che ogni codice venga usato una sola volta. L'email che indichi è usata anche per gli avvisi di servizio della Sezione (referti disponibili, scadenza dell'idoneità, link personali alle schede); queste email non contengono strumenti di tracciamento.</p>
-      <p><b>Conservazione:</b> per la durata del tuo incarico a SHAPE; dopo la partenza i dati sono cancellati entro 1 mese, compresi codici personali e registri degli avvisi. Per chi è ancora in servizio, i codici personali e il registro delle email di avviso inviate sono cancellati dopo 12 mesi.</p>
+      <p><b>Modalità e destinatari:</b> la scheda si compila nel browser e non invia dati in rete: la stampi o la salvi in PDF, la firmi e la consegni alla Sezione. I dati sono poi registrati nell'archivio della Sezione, su una postazione dell'Amministrazione della Difesa, con accesso riservato al personale autorizzato. Non sono ceduti a terzi né diffusi. L'email che indichi è usata anche per gli avvisi di servizio della Sezione (referti disponibili, scadenza dell'idoneità); queste email non contengono strumenti di tracciamento.</p>
+      <p><b>Conservazione:</b> per la durata del tuo incarico; dopo la partenza i dati sono cancellati entro 1 mese.</p>
       <p><b>Diritti:</b> puoi chiedere accesso, rettifica, cancellazione nei limiti di legge, limitazione e opposizione (artt. da 15 a 21 del Regolamento) scrivendo al punto di contatto o al RPD, e puoi proporre reclamo al Garante per la protezione dei dati personali.</p>
       <label class="chk"><input type="checkbox" name="privacy" value="si" required> Ho letto l'informativa *</label>
     </div>
 
     <p class="err" id="err" role="alert" hidden></p>
-    <div class="altinv" id="alt" hidden>
-      <p class="alt-t"><b>Due modi per completare l'invio</b></p>
-      <div class="alt-c">
-        <div class="alt-q"><b>1. Continua sul telefono</b><span>Inquadra il codice QR con la fotocamera del telefono, con la rete mobile: la scheda si apre già compilata, poi premi Invia.</span><img id="altqr" alt="Codice QR per aprire la scheda compilata sul telefono" width="220" height="220"></div>
-        <div class="alt-m"><b>2. Invia per email</b><span>Si apre la tua posta con un messaggio già pronto per la Sezione: premi Invia senza modificare il testo. Riceverai una conferma.</span><a class="btn solid" id="altmail" href="#">Apri l'email già compilata</a></div>
-      </div>
-    </div>
-    <button class="btn solid send" type="submit" id="send">Invia la scheda</button>
+    <button class="btn solid send" type="submit" id="send">Stampa o salva in PDF</button>
+    <p class="hint">Nella finestra di stampa scegli la stampante oppure «Salva come PDF». Poi firma il foglio e consegnalo in Sezione, stanze 1B104 e 1B113.</p>
+    <p id="tess" class="hint" hidden><a class="btn solid" href="tessera.html">Crea la tessera digitale con il tuo DoD ID</a></p>
     <p class="hint">I campi con * sono obbligatori.</p>
   </form>
-
-  <div class="sheet done" id="done" role="status" tabindex="-1" hidden>
-    <h2>Grazie, scheda inviata</h2>
-    <p>La Sezione Sanitaria ha ricevuto i tuoi dati.<br>Se qualcosa cambia, compila di nuovo la scheda, anche solo con i dati nuovi: la Sezione aggiornerà il tuo profilo.</p>
-    <p id="tess" hidden><a class="btn solid" href="tessera.html">Crea la tessera digitale con il tuo DoD ID</a></p>
-    <a class="home3d" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg>Torna alla Home</a>
-  </div>
 
   </main>
 
@@ -638,48 +626,38 @@ document.querySelectorAll('input[type="date"]').forEach(d=>{
 });
 })();
 </script>
-<script src="qrcode.min.js"></script>
 <script>
-const ENDPOINT="https://script.google.com/macros/s/AKfycbz28rw1ZRutXOJXcN5EC0zp5OClKweHXOryq7kiNxAyD6IYZQ2QkIcFH06EvkQox5cK/exec";
 const f=document.getElementById("f");
-try{const qc=new URLSearchParams(location.search).get("codice");if(qc){f.codice.value=qc.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
-  /* il codice personale si toglie dalla barra degli indirizzi e dalla cronologia: resta solo nel campo del modulo */
-  const u=new URL(location.href);u.searchParams.delete("codice");history.replaceState(null,"",u.pathname+u.search+u.hash);}}catch(y){}
 /* la mutua belga serve solo a chi presta servizio in Belgio */
 const SEDI_BE=["SHAPE","Bruxelles"];
 function mutuaVis(){const be=SEDI_BE.includes(f.sede.value)||!f.sede.value;const m=document.getElementById("mutuabox");m.hidden=!be;if(!be){f.querySelectorAll('#mutuabox input[type=radio]').forEach(i=>i.checked=false);f.mutua_nome.value="";}
   /* il DoD ID esiste solo per chi usa la clinica SHF di SHAPE */
   const sh=f.sede.value==="SHAPE"||!f.sede.value;document.getElementById("dodbox").hidden=!sh;if(!sh)f.dodid.value="";}
 f.sede.addEventListener("change",mutuaVis);mutuaVis();
-/* invio alternativo quando la rete d'ufficio blocca il servizio: QR per il telefono ed email già compilata */
-const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)));
-function datiScheda(){const o={};for(const [k,v] of new FormData(f)){if(k==="sito"||k==="categoria")continue;const x=String(v).trim();if(x)o[k]=x}return o}
-/* da un link si compilano solo i campi del modulo: mai il campo anti spam nascosto o la categoria */
-const NO_RIEMPI=["sito","categoria"];
-function riempi(o){if(!o||typeof o!=="object")return;for(const k in o){if(!Object.prototype.hasOwnProperty.call(o,k)||NO_RIEMPI.includes(k)||typeof o[k]!=="string")continue;const el=f.elements[k];if(!el)continue;if(el instanceof RadioNodeList||el.length&&el[0]&&el[0].type==="radio"){for(const r of el)r.checked=r.value===o[k]}else if(el.type==="checkbox"){el.checked=!!o[k]}else{el.value=o[k];if(el.ggSync)el.ggSync()}}mutuaVis()}
-try{const h=location.hash;if(h.startsWith("#d=")){riempi(JSON.parse(b64d(h.slice(3))));history.replaceState(null,"",location.pathname+location.search);const n=document.createElement("p");n.className="prefill";n.textContent="Scheda compilata dall'altro dispositivo: controlla i dati e premi Invia la scheda.";f.prepend(n)}}catch(y){}
-function mostraAlternative(){const o=datiScheda();const url=location.origin+location.pathname+"?codice="+encodeURIComponent(o.codice||"")+"#d="+b64e(JSON.stringify(o));
-  try{const q=qrcode(0,"L");q.addData(url,"Byte");q.make();document.getElementById("altqr").src=q.createDataURL(4,8)}catch(y){document.getElementById("altqr").hidden=true}
-  const righe=["SCHEDA CONTATTI","Non modificare le righe qui sotto.",""];for(const k in o)righe.push(k+" = "+o[k].replace(/[\r\n]+/g," "));righe.push("","FINE SCHEDA");
-  document.getElementById("altmail").href="mailto:infermeria.shape@gmail.com?subject="+encodeURIComponent("Scheda contatti "+(o.codice||""))+"&body="+encodeURIComponent(righe.join("\r\n"));
-  const a=document.getElementById("alt");a.hidden=false;a.scrollIntoView({behavior:"smooth",block:"center"})}
-const ERR_COD={codice:"Codice non valido: controlla il codice ricevuto dalla Sezione.",scaduto:"Codice scaduto: chiedi un nuovo codice alla Sezione (infermeria.shape@gmail.com).",usato:"Questo codice è già stato usato: chiedi un nuovo codice alla Sezione (infermeria.shape@gmail.com).",occupato:"Troppi tentativi: riprova tra qualche minuto.",campi:"Compila tutti i campi obbligatori."};
-f.addEventListener("submit",async ev=>{
+/* nessun invio in rete: si controllano i campi e si apre la stampa */
+f.addEventListener("submit",ev=>{
   ev.preventDefault(); const er=document.getElementById("err"); er.hidden=true;
   const miss=[...f.querySelectorAll("[required]")].filter(i=>i.type==="checkbox"?!i.checked:!i.value.trim());
   f.querySelectorAll("[aria-invalid]").forEach(i=>i.removeAttribute("aria-invalid"));
   if(miss.length){miss.forEach(i=>i.setAttribute("aria-invalid","true"));const nomi=miss.map(i=>i.type==="checkbox"?"informativa privacy":(i.closest("label")?.firstChild.textContent||i.name).replace("*","").trim());er.textContent="Compila: "+nomi.join(", ")+".";er.hidden=false;miss[0].focus();return;}
   if(f.email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)){er.textContent="Controlla l'email personale.";er.hidden=false;f.email.focus();return;}
-  const b=document.getElementById("send"); b.disabled=true; b.textContent="Invio in corso";
-  const body=new URLSearchParams(new FormData(f));
-  let ok=false,code="",rete=false;
-  try{const res=await fetch(ENDPOINT,{method:"POST",body});const j=await res.json();ok=!!j.ok;code=j.err||"";}catch(y){ok=false;rete=true;}
-  if(ok){if(f.dodid.value.trim()){try{sessionStorage.setItem("tessera_prefill",JSON.stringify({cognome:f.cognome.value,nome:f.nome.value,nascita:f.nascita.value,numero:f.dodid.value.replace(/\s/g,"")}))}catch(y){}document.getElementById("tess").hidden=false;}f.hidden=true;const d=document.getElementById("done");d.hidden=false;window.scrollTo(0,0);d.focus();}
-  else if(ERR_COD[code]){er.textContent=ERR_COD[code];er.hidden=false;b.disabled=false;b.textContent="Invia la scheda";if(code!=="campi"){f.codice.setAttribute("aria-invalid","true");f.codice.focus();}}
-  else if(rete){er.textContent="Invio non riuscito: la rete che stai usando non raggiunge il servizio della Sezione (succede su alcune reti d'ufficio NATO o Difesa). Il tuo codice è ancora valido: completa l'invio in uno dei due modi qui sotto.";er.hidden=false;b.disabled=false;b.textContent="Riprova l'invio";mostraAlternative();}
-  else{er.textContent="Invio non riuscito. Controlla la connessione e riprova, oppure scrivi a infermeria.shape@gmail.com.";er.hidden=false;b.disabled=false;b.textContent="Invia la scheda";}
+  if(f.dodid.value.trim()){try{sessionStorage.setItem("tessera_prefill",JSON.stringify({cognome:f.cognome.value,nome:f.nome.value,nascita:f.nascita.value,numero:f.dodid.value.replace(/\s/g,"")}))}catch(y){}document.getElementById("tess").hidden=false;}
+  stampaRiepilogo();
+  window.print();
 });
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function stampaRiepilogo(){
+  let st=document.getElementById("stampa");if(!st){st=document.createElement("div");st.id="stampa";document.body.appendChild(st)}
+  let h='<div class="sh"><div><b>SCHEDA CONTATTI MILITARI</b><br>Sezione Sanitaria ITA NMR SHAPE</div><div><b>'+esc(f.grado.value+" "+f.cognome.value+" "+f.nome.value)+'</b></div></div>';
+  f.querySelectorAll(":scope > fieldset").forEach(fs=>{if(fs.closest("[hidden]"))return;let r="";
+    fs.querySelectorAll("input,select,textarea").forEach(i=>{if(!i.name||i.type==="hidden"||i.name==="sito"||i.closest("[hidden]"))return;if(i.type==="radio"&&!i.checked)return;
+      let lab=i.type==="radio"?(i.closest("fieldset").querySelector("legend").textContent):((i.closest("label")?.firstChild.textContent)||i.name);
+      let v=String(i.value).trim();const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(m)v=m[3]+"/"+m[2]+"/"+m[1];
+      r+='<tr><td class="dq">'+esc(lab.replace("*","").trim())+'</td><td class="dv">'+esc(v)+'</td></tr>'});
+    if(r)h+='<h3>'+esc(fs.querySelector("legend").textContent)+'</h3><table>'+r+'</table>'});
+  const pv=f.querySelector(".privacy");if(pv)h+='<div class="pv">'+[...pv.querySelectorAll("p")].map(p=>esc(p.textContent)).join("<br>")+'<br><b>Informativa letta.</b></div>';
+  h+='<div class="sf"><span>Data ____/____/________</span><span>Firma ______________________________</span></div>';
+  st.innerHTML=h}
 </script>
 
 </body>
