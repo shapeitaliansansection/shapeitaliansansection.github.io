@@ -1,14 +1,14 @@
 {
  "https://airallergy.sciensano.be/": {
-  "h": "8e61aa8d1c73948f2e4c4f4d8c580ed1e78640554f42a7c802f445f4406b0075",
-  "serie": 0,
-  "ultimo": "2026-12-03"
+  "h": "629f396321de7cf818880061419ba0abc4c7b61ac6ecf0136011a012377d931f",
+  "serie": 1,
+  "ultimo": "2026-12-07"
  },
  "https://apps.apple.com/it/app/traduci/id1514844618": {
   "dinamica": true,
-  "h": "4b7a0776e51a34dbee5e2fc5a1e51c1c3b684ac4bbd082bca2b9b9ef7f533e8d",
-  "serie": 1,
-  "ultimo": "2026-12-06"
+  "h": "e2813ab96c474157c5a8c94617e6f29f3e0606bfc46ffde2137631188f39fa73",
+  "serie": 2,
+  "ultimo": "2026-12-07"
  },
  "https://conscharleroi.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/stato-civile/nascita/": {
   "h": "47f69f98c16aa90024d0c9fd0d7d00a3fa229b721e52b2190c524c9e6394a47c",
@@ -24,8 +24,9 @@
   "serie": 0
  },
  "https://my.one.be/information/consultations-prenatales/": {
-  "h": "e508d2e81897a7a4071a984dadeb57dfbaf8fcad0ec9c7d986bad8f5be1c2885",
-  "serie": 0
+  "h": "9735bc823a40e3bbeeac7a868a61f958833cade6eac58ca8237d13aeb7fc5c51",
+  "serie": 1,
+  "ultimo": "2026-12-07"
  },
  "https://rosa.be/en/": {
   "h": "ae2ccaaad804c53c1a1270f89cc00ff384bb532b73fb46eb87a749e3293f5e87",
@@ -50,15 +51,15 @@
   "serie": 0
  },
  "https://www.dentistedegarde.be/": {
-  "bloccata": "2026-12-06",
+  "bloccata": "2026-12-07",
   "h": "499799fd9369aa08c00bb1e7dfbe0e53c719840490d501f67de2487e3ce10fb3",
   "serie": 0
  },
  "https://www.esteri.it/it/servizi-opportunita/italiani-all-estero/spid/": {
-  "bloccata": "2026-12-06"
+  "bloccata": "2026-12-07"
  },
  "https://www.famhp.be/en/human_use/particular_products/specially_reglemented_substances/narcotics_psychotropics/informations_pour_les_voyageurs": {
-  "bloccata": "2026-12-06"
+  "bloccata": "2026-12-07"
  },
  "https://www.helora.be/hopitaux/services-medicaux/gynecologie-et-obstetrique-maternite": {
   "h": "618092fc710b2eb34fa1d0c7c0c945cb96050e44272de8cecc48e5d5fa9e99bc",
@@ -71,9 +72,9 @@
  },
  "https://www.italian-psychologist.com/": {
   "dinamica": true,
-  "h": "622b9e147636e642d35ab1a884a6955b07293ee273482d0c51342e6f6ee181e4",
-  "serie": 36,
-  "ultimo": "2026-12-06"
+  "h": "432577a9fa22ddcf777d44d4ecf27c96dd3cc84cdb4fe9167c43ba4d819007fd",
+  "serie": 37,
+  "ultimo": "2026-12-07"
  },
  "https://www.meteo.be/fr/meteo/avertissements/carte-de-belgique": {
   "dinamica": true,
@@ -91,12 +92,12 @@
  },
  "https://www.myconsultation.be/it/s/psicologo/": {
   "dinamica": true,
-  "h": "6fb4d134b1b8978b71b22f1603a91fde04be510cb31081e457093b9a75fee5a2",
-  "serie": 34,
-  "ultimo": "2026-12-06"
+  "h": "2db7a160928bc86ff6b8d4a1e8df5db6cb67c349e27b36d4beb8b676a4635edc",
+  "serie": 35,
+  "ultimo": "2026-12-07"
  },
  "https://www.one.be/public/": {
-  "bloccata": "2026-12-06",
+  "bloccata": "2026-12-07",
   "dinamica": true,
   "h": "34d012a7f1f58be962d95b3ae222603d7aa2ef268c4897607e5db5045128c0e7",
   "serie": 4,
@@ -160,51 +161,48 @@
   "serie": 0
  },
  "https://www.patronatoacli.be/it/sanita--": {
-  "bloccata": "2026-12-06",
+  "bloccata": "2026-12-07",
   "h": "eda9b77c079e9557ed5d610cb98e3a0d8ea1dc67221df2f50d07f5c80ab1fe28",
   "serie": 0
  },
  "https://www.pharmacie.be": {
-  "h": "55b11f63f96ed5bc9581e800baaaccb19338b1a173f94b4ba75b584a7e185dc7"
+  "h": "c9786d52e93375aeed6ca2dd6d3ff66b97deb39710063139c8a8cbdd989f1c8b",
+  "serie": 1,
+  "ultimo": "2026-12-07"
  },
  "https://www.psy.it/il-sistema-di-assistenza-sanitaria-in-belgio/": {
   "h": "60c00fc22f515c53bf6cedf0a3c64ef1c459e68a2d2c32a30f1df48d2969e82f",
   "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/assistenza-sanitaria-paesi-extra-ue/se-parto-perguida-interattiva/": {
-  "bloccata": "2026-12-06",
   "h": "23e28f5e89a0c0b2e82b3a00589e6a066a2cfcb3caea2f4223ff7155ed1f102f",
   "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/adolescenti-11-18-anni/": {
-  "bloccata": "2026-12-06",
   "h": "c9c800a599a4d69280d7eb4bfcd6f9846a8496c870e682f6ee26e83d566e67e7",
   "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/adulti-19-60-anni/": {
-  "bloccata": "2026-12-06",
   "h": "0794e00cc4849123513518b54bda8bdde18567e221645c41b9431088f4624375",
   "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/bambini-1-2-anni/": {
-  "bloccata": "2026-12-06",
   "h": "0794e00cc4849123513518b54bda8bdde18567e221645c41b9431088f4624375",
   "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/calendario-vaccinale/": {
-  "bloccata": "2026-12-06",
-  "h": "07c792d9e835e7cdf5b28d07cc0fbc43cf8294de30abd592b42c0bedbb57a618"
+  "h": "07c792d9e835e7cdf5b28d07cc0fbc43cf8294de30abd592b42c0bedbb57a618",
+  "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/donne-eta-fertile-e-gravidanza/": {
-  "bloccata": "2026-12-06",
-  "h": "0794e00cc4849123513518b54bda8bdde18567e221645c41b9431088f4624375"
+  "h": "0794e00cc4849123513518b54bda8bdde18567e221645c41b9431088f4624375",
+  "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/legge-vaccini/": {
-  "bloccata": "2026-12-06",
-  "h": "486ba3414765dca0bc2855fa2b5f2645273c26045db07466ec070463d21dddcd"
+  "h": "486ba3414765dca0bc2855fa2b5f2645273c26045db07466ec070463d21dddcd",
+  "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/persone-di-eta-60-anni/": {
-  "bloccata": "2026-12-06",
   "h": "0794e00cc4849123513518b54bda8bdde18567e221645c41b9431088f4624375",
   "serie": 0
  },
@@ -229,7 +227,7 @@
   "ultimo": "2026-11-06"
  },
  "https://www.viaggiaresicuri.it/find-country/country/BEL": {
-  "bloccata": "2026-12-06",
+  "bloccata": "2026-12-07",
   "h": "1213c72fbc71404c9b35212c3ae1200af408bb800b8ba6bd1ea01291d1e2f314",
   "serie": 0
  }
