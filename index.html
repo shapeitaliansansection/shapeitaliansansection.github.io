@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guida sanitaria SHAPE · Sezione Sanitaria Italiana</title>
@@ -2170,22 +2170,9 @@ body.pg .pgbar2{flex-direction:column;align-items:center;gap:14px}
 
   <section class="fb" id="feedback" aria-labelledby="fb-t">
     <h2 id="fb-t">Segnala un errore o un suggerimento</h2>
-    <p>Segnalaci un errore, chiedi di aggiornare un dato o proponi un argomento utile da aggiungere.</p>
-    <form id="fbf" novalidate>
-      <div class="hp" aria-hidden="true"><input type="text" name="sito" tabindex="-1" autocomplete="off"></div>
-      <input type="hidden" name="modulo" value="feedback">
-      <p class="hnote">I campi con * sono obbligatori.</p>
-      <label class="fl">Tipo di richiesta
-        <select name="tipo"><option>Segnalazione di un errore</option><option>Aggiornamento di un dato</option><option>Suggerimento o argomento da aggiungere</option><option>Altro</option></select></label>
-      <label class="fl">Messaggio *<textarea name="messaggio" rows="5" required aria-required="true" aria-describedby="fberr"></textarea></label>
-      <label class="fl">Grado, cognome e nome (facoltativo)<input name="nome" autocomplete="name"></label>
-      <label class="fl">Email per la risposta (facoltativa)<input type="email" name="email" autocomplete="email" inputmode="email"></label>
-      <p class="hnote">I dati servono solo per risponderti: arrivano a un foglio di lavoro Google gestito dalla Sezione Sanitaria, non sono ceduti a terzi e sono cancellati entro 1 mese, oppure appena la segnalazione è stata gestita: se hai lasciato la tua email ricevi una risposta e poi i dati vengono cancellati. Dettagli in Avvertenze e privacy.</p>
-      <p class="err" id="fberr" role="alert" hidden></p>
-      <button class="btn solid" type="submit" id="fbsend">Invia il feedback</button>
-    </form>
-    <p class="done" id="fbdone" role="status" tabindex="-1" hidden><b>Grazie, messaggio inviato alla Sezione.</b><br>Se aspetti una risposta e non arriva entro 5 giorni lavorativi, scrivi a infermeria.shape@gmail.com</p>
-    <noscript><p>Per inviare un messaggio scrivi a infermeria.shape@gmail.com</p></noscript>
+    <p>Segnalaci un errore, chiedi di aggiornare un dato o proponi un argomento utile da aggiungere: scrivi alla Sezione Sanitaria e ti risponderemo appena possibile.</p>
+    <p><a class="btn solid" href="mailto:infermeria.shape@gmail.com?subject=Guida%20sanitaria%20SHAPE%3A%20segnalazione">Scrivi alla Sezione</a></p>
+    <p class="hnote">Il sito non ha moduli e non raccoglie dati: la segnalazione parte dalla tua posta. Non scrivere informazioni sulla tua salute.</p>
   </section>
 
     <section class="app" id="app" aria-labelledby="app-t">
@@ -2205,7 +2192,7 @@ body.pg .pgbar2{flex-direction:column;align-items:center;gap:14px}
     <div class="flagbar" aria-hidden="true"><i></i><i></i><i></i></div>
     <span><b>Sezione Sanitaria Italiana · SHAPE</b><br>SHAPE Healthcare Facility, edificio 401, locali <span class="room">1B104</span> e <span class="room">1B113</span></span>
     <span>Scrivi alla Sezione per segnalare errori o modifiche: <a href="mailto:infermeria.shape@gmail.com">infermeria.shape@gmail.com</a></span>
-    <div class="avv" id="avvertenze"><details class="avv-d"><summary>Avvertenze e privacy</summary><p><b>Avvertenze.</b> Questa guida è uno strumento informativo della Sezione Sanitaria Italiana per il personale italiano a SHAPE e i suoi familiari. Non sostituisce il parere del medico né le comunicazioni ufficiali della SHAPE Healthcare Facility, di SHAPE o delle autorità belghe. Orari, numeri e procedure possono cambiare: in caso di dubbio verifica al desk della clinica o con la Sezione.</p><p><b>In caso di emergenza</b> chiama subito il <a href="tel:+3265443333">065 44 33 33</a> dentro SHAPE o il <a href="tel:112">112</a> fuori da SHAPE.</p><p>Il meteo è fornito da Open Meteo. Le allerte sono dell'IRM, l'Istituto Reale Meteorologico belga, tramite MeteoAlarm. Possono arrivare con qualche minuto di ritardo.</p><p><b>Privacy:</b> il sito non usa cookie né strumenti di tracciamento. Sul telefono salva solo dati tecnici (meteo e copia per l'uso senza connessione) e le tessere digitali create, che restano sul dispositivo. Il meteo viene scaricato dal sito ogni 30 minuti: il telefono di chi apre la pagina non contatta Open Meteo. I messaggi del modulo di feedback arrivano a un foglio di lavoro Google della Sezione e servono solo a rispondere alla segnalazione. La pagina conta le aperture in forma anonima, solo come totale per giorno, senza cookie né dati personali.</p><p><b>Email della Sezione:</b> le email inviate dalla Sezione Sanitaria (avvisi sui referti, avvisi di scadenza dell'idoneità, certificati) non contengono pixel di tracciamento né altri strumenti che rilevano se e quando il messaggio viene aperto. La Sezione registra solo la data di invio e l'indirizzo a cui l'email è stata mandata, in linea con le linee guida del Garante per la protezione dei dati personali sui pixel di tracciamento nelle email.</p><p><b>Titolare del trattamento:</b> Ministero della Difesa, Via XX Settembre 8, 00187 Roma; le funzioni di titolare sono esercitate dallo Stato Maggiore della Difesa (D.M. 4 settembre 2024). Designato al trattamento: il Rappresentante Militare Italiano presso SHAPE (Ordine di Servizio SMD n. 87 del 12 ottobre 2026). Punto di contatto: Sezione Sanitaria, ITA NMR SHAPE, idshape.infermeria@smd.difesa.it. Responsabile della protezione dei dati (RPD) della Difesa: rpd@difesa.it, PEC rpd@postacert.difesa.it. Base giuridica: art. 6, par. 1, lett. e), del Regolamento (UE) 2016/679. Le segnalazioni inviate dal modulo sono cancellate appena gestite (con una risposta all'email indicata, se presente) e comunque entro 1 mese. Puoi esercitare i diritti previsti dagli artt. da 15 a 21 del Regolamento scrivendo al punto di contatto o al RPD e puoi proporre reclamo al Garante per la protezione dei dati personali.</p></details></div>
+    <div class="avv" id="avvertenze"><details class="avv-d"><summary>Avvertenze e privacy</summary><p><b>Avvertenze.</b> Questa guida è uno strumento informativo della Sezione Sanitaria Italiana per il personale italiano a SHAPE e i suoi familiari. Non sostituisce il parere del medico né le comunicazioni ufficiali della SHAPE Healthcare Facility, di SHAPE o delle autorità belghe. Orari, numeri e procedure possono cambiare: in caso di dubbio verifica al desk della clinica o con la Sezione.</p><p><b>In caso di emergenza</b> chiama subito il <a href="tel:+3265443333">065 44 33 33</a> dentro SHAPE o il <a href="tel:112">112</a> fuori da SHAPE.</p><p>Meteo di Open Meteo; allerte dell'IRM, l'Istituto Reale Meteorologico belga, tramite MeteoAlarm, con qualche minuto di ritardo.</p><p><b>Privacy:</b> il sito non raccoglie dati personali: non ha moduli, non usa cookie né strumenti di tracciamento e non conta le visite. Sul telefono restano solo il meteo, la copia per l'uso senza connessione e le tessere digitali che crei, che non escono dal dispositivo: per cancellarle elimina la tessera o i dati del sito dal browser. Il meteo è aggiornato dal sito ogni 30 minuti, quindi il telefono di chi apre la pagina non contatta altri servizi. Il sito è ospitato da GitHub Pages, che come ogni server registra l'indirizzo IP dei visitatori per motivi tecnici e di sicurezza, secondo la propria informativa.</p><p><b>Titolare del trattamento:</b> Ministero della Difesa, Via XX Settembre 8, 00187 Roma; le funzioni di titolare sono esercitate dallo Stato Maggiore della Difesa (D.M. 4 settembre 2024). Designato al trattamento: il Rappresentante Militare Italiano presso SHAPE (Ordine di Servizio SMD n. 87 del 12 ottobre 2026). Punto di contatto: Sezione Sanitaria, ITA NMR SHAPE, idshape.infermeria@smd.difesa.it. Responsabile della protezione dei dati (RPD) della Difesa: rpd@difesa.it, PEC rpd@postacert.difesa.it. Base giuridica: art. 6, par. 1, lett. e), del Regolamento (UE) 2016/679. Le email inviate alla Sezione sono usate solo per rispondere e cancellate quando non servono più. Puoi esercitare i diritti previsti dagli artt. da 15 a 21 del Regolamento scrivendo al punto di contatto o al RPD e puoi proporre reclamo al Garante per la protezione dei dati personali.</p></details></div>
     <span class="copyr">© 2026 Sezione Sanitaria Italiana · SHAPE. Tutti i diritti riservati · <span lang="en">All rights reserved</span>.</span>
   </footer>
 </div>
@@ -2297,18 +2284,6 @@ route();navAttiva();addEventListener("hashchange",()=>{route();navAttiva()});
  document.getElementById("mapz").addEventListener("click",()=>{const z=sc.classList.toggle("z");document.getElementById("mapzt").textContent=z?"Riduci":"Ingrandisci";if(z){const r=sc.scrollWidth;sc.scrollLeft=(r-sc.clientWidth)*0.3;sc.scrollTop=(sc.scrollHeight-sc.clientHeight)*0.35}});
  addEventListener("keydown",e=>{if(aperta&&e.key==="Escape")document.getElementById("mapc").click()});
 })();
-
-const ENDPOINT="https://script.google.com/macros/s/AKfycbz28rw1ZRutXOJXcN5EC0zp5OClKweHXOryq7kiNxAyD6IYZQ2QkIcFH06EvkQox5cK/exec";
-const fb=document.getElementById("fbf");
-fb.messaggio.addEventListener("input",()=>fb.messaggio.removeAttribute("aria-invalid"));fb.email.addEventListener("input",()=>fb.email.removeAttribute("aria-invalid"));
-fb.addEventListener("submit",async ev=>{
-  ev.preventDefault(); const er=document.getElementById("fberr"); er.hidden=true;
-  if(!fb.messaggio.value.trim()){er.textContent="Scrivi il messaggio nel campo Messaggio.";er.hidden=false;fb.messaggio.setAttribute("aria-invalid","true");fb.messaggio.focus();return;}
-  if(fb.email.value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fb.email.value)){er.textContent="Controlla l'email per la risposta.";er.hidden=false;fb.email.setAttribute("aria-invalid","true");fb.email.focus();return;}
-  const b=document.getElementById("fbsend"); b.disabled=true; b.textContent="Invio in corso";
-  try{await fetch(ENDPOINT,{method:"POST",body:new URLSearchParams(new FormData(fb)),mode:"no-cors"}); fb.hidden=true; const dn=document.getElementById("fbdone"); dn.hidden=false; dn.focus();}
-  catch(x){er.textContent="Invio non riuscito: riprova o scrivi a infermeria.shape@gmail.com.";er.hidden=false;b.disabled=false;b.textContent="Invia il feedback";}
-});
 
 /* "Aggiornato al": data dell'ultima pubblicazione del sito, letta dal server */
 (function(){const d=new Date(document.lastModified);if(isNaN(d)||Date.now()-d<5000)return;const p=n=>String(n).padStart(2,"0");document.getElementById("upd").textContent=`aggiornata il ${d.getDate()} ${["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"][d.getMonth()]} ${d.getFullYear()}`;})();
@@ -2462,14 +2437,7 @@ tic();document.addEventListener("visibilitychange",()=>{if(!document.hidden)el.d
 (function(){const d=document.querySelector("#avvertenze details");if(!d)return;const ap=()=>{if(location.hash==="#avvertenze"){d.open=true;setTimeout(()=>document.getElementById("avvertenze").scrollIntoView({block:"start"}),80)}};ap();addEventListener("hashchange",ap)})();
 </script>
 
-<script>
-/* Contatore anonimo delle aperture: nessun cookie, nessun identificativo, solo +1 al totale del giorno */
-(function(){try{
-var q=location.search,app=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true||/[?&]app=1/.test(q),qr=/[?&]qr(=|&|$)/.test(q);
-if(qr&&history.replaceState){var u=new URL(location.href);u.searchParams.delete("qr");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}
-setTimeout(function(){fetch(ENDPOINT,{method:"POST",body:new URLSearchParams({modulo:"visita",app:app?"1":"0",qr:qr?"1":"0"}),mode:"no-cors",keepalive:true}).catch(function(){})},1500);
-}catch(e){}})();
-</script>
+
 <script>
 /* Evidenzia per 20 secondi la scheda orari raggiunta da un link */
 (function(){let t=null;
