@@ -1,8 +1,8 @@
 // Funzionamento offline della guida SHAPE Healthcare Italian Section.
 // Le pagine si scaricano sempre aggiornate dalla rete; se la rete manca si usa la copia salvata.
-const VERSIONE = 'shi-2026-12-07d';
+const VERSIONE = 'shi-2026-12-07e';
 const BASE = [
-  './', 'index.html', 'scheda.html', 'tessera.html', 'jsbarcode.min.js', 'manifest.webmanifest',
+  './', 'index.html', 'tessera.html', 'jsbarcode.min.js', 'manifest.webmanifest',
   'emergenza.vcf', 'kennedy.vcf', 'sezione.vcf',
   'logo_sezione_sanitaria.jpg', 'edificio_401_SHF.jpg', 'favicon.png',
   'icon-192.png', 'icon-512.png',
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   const pagina = r.mode === 'navigate' || r.destination === 'document';
   if (pagina) {
     e.respondWith(fetch(r).then(res => {
-      // copia salvata senza parametri: il codice personale della scheda non resta nella cache del telefono
+      // copia salvata senza parametri
       const u = new URL(r.url); const chiave = u.origin + u.pathname;
       if (res.ok) { const copia = res.clone(); caches.open(VERSIONE).then(c => c.put(chiave, copia)); }
       return res;
