@@ -23,7 +23,7 @@ jobs:
           python3 - <<'PY'
           import re, json, time, html, datetime, urllib.request, urllib.error, ssl, os, glob
           UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
-          pagine = [p for p in ["index.html", "tessera.html", "scheda.html", "anamnestico.html"] if os.path.exists(p)]
+          pagine = [p for p in ["index.html", "tessera.html"] if os.path.exists(p)]
           link, rotti, avvisi = {}, [], []
           for p in pagine:
               s = open(p, encoding="utf-8").read()
