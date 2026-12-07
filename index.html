@@ -2218,9 +2218,9 @@ body.pg .pgbar2{flex-direction:column;align-items:center;gap:14px}
 function rendi(){const box=document.getElementById("ticker"),t=document.getElementById("tk-t");if(!box||!t)return;
  const it=[].concat(...["meteo","clinica","flu","man"].map(k=>SRC[k]||[]));
  if(!it.length){box.hidden=true;t.innerHTML="";return}
- const esc=s=>String(s).replace(/[<&]/g,c=>c=="<"?"&lt;":"&amp;");
+ const esc=s=>String(s).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"})[c]);
  const okh=h=>{h=String(h||"#");return /^(#[\w-]*|https:\/\/[^\s"<>]+|[\w-]+\.(html|pdf|vcf)(#[\w-]*)?)$/.test(h)?h:"#"};
-  const one=it.map(a=>`<a class="tk-i tk-${String(a.c||"info").replace(/[^\w-]/g,"")}" href="${okh(a.h)}"${a.id?` data-k="${a.id}"`:""}>${esc(a.t)}</a>`).join('<span class="tk-s" aria-hidden="true">◆</span>');
+  const one=it.map(a=>`<a class="tk-i tk-${String(a.c||"info").replace(/[^\w-]/g,"")}" href="${okh(a.h)}"${a.id?` data-k="${esc(a.id)}"`:""}>${esc(a.t)}</a>`).join('<span class="tk-s" aria-hidden="true">◆</span>');
  t.innerHTML=`<span class="tk-g">${one}</span><span class="tk-g" aria-hidden="true">${one}</span>`;
  t.querySelectorAll('.tk-g[aria-hidden] a').forEach(a=>a.tabIndex=-1);
  box.hidden=false;box.classList.toggle("tk-alta",it.some(a=>a.c==="al-a"||a.c==="al-r"));box.classList.toggle("tk-san",!it.some(a=>a.id==="meteo"));
@@ -2280,7 +2280,7 @@ route();navAttiva();addEventListener("hashchange",()=>{route();navAttiva()});
   /* prima i capitoli che parlano dell'argomento, al massimo 2 risultati per capitolo */
   cand.sort((x,y)=>y.s-x.s);const per=new Map(),out=[];
   for(const c of cand){const k=per.get(c.it.p)||0;if(k>=2)continue;per.set(c.it.p,k+1);out.push(c.it);if(out.length>=8)break}
-  r.innerHTML=out.length?out.map((it,i)=>{const k=it.n.indexOf(ws[0]),a=Math.max(0,k-40);return `<button type="button" data-i="${i}"><b>${it.tit}</b><span>${(a?"…":"")+it.tx.slice(a,a+120).replace(/[<&]/g,c=>c=="<"?"&lt;":"&amp;")}…</span></button>`}).join(""):`<p>Nessun risultato. Prova con un'altra parola, oppure scrivi alla Sezione.</p>`;
+  r.innerHTML=out.length?out.map((it,i)=>{const k=it.n.indexOf(ws[0]),a=Math.max(0,k-40);return `<button type="button" data-i="${i}"><b>${it.tit.replace(/[<&]/g,c=>c=="<"?"&lt;":"&amp;")}</b><span>${(a?"…":"")+it.tx.slice(a,a+120).replace(/[<&]/g,c=>c=="<"?"&lt;":"&amp;")}…</span></button>`}).join(""):`<p>Nessun risultato. Prova con un'altra parola, oppure scrivi alla Sezione.</p>`;
   r._out=out;r.hidden=false}
  q.addEventListener("input",cerca);q.addEventListener("focus",()=>setTimeout(()=>{const t=q.closest(".srch").getBoundingClientRect().top+scrollY-12;window.scrollTo({top:t,behavior:"smooth"})},250));
  r.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const it=r._out[+b.dataset.i];dentro=true;location.hash=it.p.id;
@@ -2420,7 +2420,7 @@ el.addEventListener("click",e=>{if(!lista.length||e.target.closest(".alpop"))ret
 el.addEventListener("keydown",e=>{if(lista.length&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pop?chiudi():apri()}});
 document.addEventListener("click",e=>{if(pop&&!e.target.closest(".alpop")&&!e.target.closest("#meteo"))chiudi()});
 addEventListener("keydown",e=>{if(pop&&e.key==="Escape"){chiudi();el.focus()}});
-function carica(){fetch("allerte.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;lista=valuta(j.m||[]);allertaMeteo();if(pop)apri()}).catch(()=>{})}
+function carica(){fetch("allerte.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;lista=valuta(j.m||[]).filter(o=>o&&o.x&&LIV[o.x.l]);allertaMeteo();if(pop)apri()}).catch(()=>{})}
 carica();setInterval(carica,10*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)carica()});
 })();
 

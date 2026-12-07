@@ -2,8 +2,12 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0nhcadBQvNvIyCETibn8t5EtWsJVqLO60qsQCHszEAU=' 'sha256-etWaSPXA4lo4A2APbj0iCAL9amAm33JYsG6+nyh6ohk=' 'sha256-yFS/NFCI3KjYnZ9P3xwgl0P2gyGbmZTS5qzEobF2BMo=' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+<meta name="referrer" content="no-referrer">
+<script>
+/* la scheda non si apre dentro la pagina di un altro sito (protezione contro il clickjacking) */
+if (window.top !== window.self) { document.documentElement.style.display = "none"; }
+</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scheda contatti SHAPE</title>
@@ -638,7 +642,9 @@ document.querySelectorAll('input[type="date"]').forEach(d=>{
 <script>
 const ENDPOINT="https://script.google.com/macros/s/AKfycbz28rw1ZRutXOJXcN5EC0zp5OClKweHXOryq7kiNxAyD6IYZQ2QkIcFH06EvkQox5cK/exec";
 const f=document.getElementById("f");
-try{const qc=new URLSearchParams(location.search).get("codice");if(qc)f.codice.value=qc.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);}catch(y){}
+try{const qc=new URLSearchParams(location.search).get("codice");if(qc){f.codice.value=qc.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+  /* il codice personale si toglie dalla barra degli indirizzi e dalla cronologia: resta solo nel campo del modulo */
+  const u=new URL(location.href);u.searchParams.delete("codice");history.replaceState(null,"",u.pathname+u.search+u.hash);}}catch(y){}
 /* la mutua belga serve solo a chi presta servizio in Belgio */
 const SEDI_BE=["SHAPE","Bruxelles"];
 function mutuaVis(){const be=SEDI_BE.includes(f.sede.value)||!f.sede.value;const m=document.getElementById("mutuabox");m.hidden=!be;if(!be){f.querySelectorAll('#mutuabox input[type=radio]').forEach(i=>i.checked=false);f.mutua_nome.value="";}
@@ -649,7 +655,9 @@ f.sede.addEventListener("change",mutuaVis);mutuaVis();
 const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)));
 function datiScheda(){const o={};for(const [k,v] of new FormData(f)){if(k==="sito"||k==="categoria")continue;const x=String(v).trim();if(x)o[k]=x}return o}
-function riempi(o){for(const k in o){const el=f.elements[k];if(!el)continue;if(el instanceof RadioNodeList||el.length&&el[0]&&el[0].type==="radio"){for(const r of el)r.checked=r.value===o[k]}else if(el.type==="checkbox"){el.checked=!!o[k]}else{el.value=o[k];if(el.ggSync)el.ggSync()}}mutuaVis()}
+/* da un link si compilano solo i campi del modulo: mai il campo anti spam nascosto o la categoria */
+const NO_RIEMPI=["sito","categoria"];
+function riempi(o){if(!o||typeof o!=="object")return;for(const k in o){if(!Object.prototype.hasOwnProperty.call(o,k)||NO_RIEMPI.includes(k)||typeof o[k]!=="string")continue;const el=f.elements[k];if(!el)continue;if(el instanceof RadioNodeList||el.length&&el[0]&&el[0].type==="radio"){for(const r of el)r.checked=r.value===o[k]}else if(el.type==="checkbox"){el.checked=!!o[k]}else{el.value=o[k];if(el.ggSync)el.ggSync()}}mutuaVis()}
 try{const h=location.hash;if(h.startsWith("#d=")){riempi(JSON.parse(b64d(h.slice(3))));history.replaceState(null,"",location.pathname+location.search);const n=document.createElement("p");n.className="prefill";n.textContent="Scheda compilata dall'altro dispositivo: controlla i dati e premi Invia la scheda.";f.prepend(n)}}catch(y){}
 function mostraAlternative(){const o=datiScheda();const url=location.origin+location.pathname+"?codice="+encodeURIComponent(o.codice||"")+"#d="+b64e(JSON.stringify(o));
   try{const q=qrcode(0,"L");q.addData(url,"Byte");q.make();document.getElementById("altqr").src=q.createDataURL(4,8)}catch(y){document.getElementById("altqr").hidden=true}

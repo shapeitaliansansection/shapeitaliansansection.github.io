@@ -2,8 +2,12 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0nhcadBQvNvIyCETibn8t5EtWsJVqLO60qsQCHszEAU=' 'sha256-KfLuMK1nkZewFtVtQnSlzkWl5UhC5BqgAIXtooTpmPA=' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+<meta name="referrer" content="no-referrer">
+<script>
+/* la scheda non si apre dentro la pagina di un altro sito (protezione contro il clickjacking) */
+if (window.top !== window.self) { document.documentElement.style.display = "none"; }
+</script>
 <meta name="robots" content="noindex, nofollow">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -75,6 +79,8 @@ try {
 
 var CODICE0 = "";
 try { CODICE0 = (new URLSearchParams(location.search).get("codice") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12); } catch (e) {}
+/* il codice personale si toglie dalla barra degli indirizzi e dalla cronologia: resta solo in memoria nella pagina */
+try { if (CODICE0) { var uC = new URL(location.href); uC.searchParams.delete("codice"); history.replaceState(null, "", uC.pathname + uC.search + uC.hash); } } catch (e) {}
 
 function gateMain() {
   var i = document.getElementById("gcod"), b = document.getElementById("gbtn"), m = document.getElementById("gmsg");
