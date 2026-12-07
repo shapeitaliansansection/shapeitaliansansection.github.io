@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-etWaSPXA4lo4A2APbj0iCAL9amAm33JYsG6+nyh6ohk=' 'sha256-OP7F/yMZpoEngR922P3QWO+lhqkzJn/5NM4KnR6tABA=' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-etWaSPXA4lo4A2APbj0iCAL9amAm33JYsG6+nyh6ohk=' 'sha256-2/VxhTY73g+ID8TU2sOXyCaj8XRIS13Kh7K6zaIHmYk=' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -639,9 +639,6 @@ $("b_edit").addEventListener("click",()=>{const f=$("f");editing=cur;f.cognome.v
 $("b_del").addEventListener("click",()=>{if(!confirm(`Eliminare da questo telefono la tessera di ${cur.cognome} ${cur.nome}?`))return;T=T.filter(t=>t.id!==cur.id);store();cur=null;$("vista").hidden=true;lista()});
 
 load();lista();
-// dati passati dalla scheda contatti (solo in questa scheda del browser)
-try{const p=JSON.parse(sessionStorage.getItem("tessera_prefill")||"null");if(p){sessionStorage.removeItem("tessera_prefill");const f=$("f");
-  f.cognome.value=p.cognome||"";f.nome.value=p.nome||"";f.nascita.value=p.nascita||"";f.nascita.ggSync&&f.nascita.ggSync();f.numero.value=p.numero||"";f.scrollIntoView()}}catch(e){}
 if(T.length)mostra(T[0]);
 if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
 </script>
