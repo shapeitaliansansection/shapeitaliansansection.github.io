@@ -134,10 +134,23 @@
     var sub = h.querySelector('.hsub');
     if (sub && sub.parentNode === h) h.insertBefore(a, sub.nextSibling); else h.appendChild(a);
     h.insertBefore(box, h.firstChild);
-    luci.forEach(function (l, i) {
-      if (fermo || !l.animate) return;
-      l.animate([{ opacity: 0.35 }, { opacity: 1, offset: 0.4 }, { opacity: 0.35 }], { duration: 2400, iterations: Infinity, delay: (i % 3) * 800 });
-    });
+    luci.forEach(function (l) { l.style.opacity = fermo ? '1' : '0.35'; l.style.filter = 'drop-shadow(0 0 4px ' + l.getAttribute('fill') + ')'; });
+    if (fermo || !luci.length || !luci[0].animate) return;
+    // tre effetti a turno, 20 secondi ciascuno: onda, festa, onda dal punto toccato
+    var nL2 = luci.length, k = 0, fase = 0, t0 = Date.now();
+    function accendi(l, d) { l.animate([{ opacity: 0.35 }, { opacity: 1, offset: 0.25 }, { opacity: 0.35 }], { duration: d || 700 }); }
+    function daPunto(c) { luci.forEach(function (l, i) { setTimeout(function () { accendi(l, 700); }, Math.abs(i - c) * 60); }); }
+    setInterval(function () {
+      if (document.hidden) return;
+      fase = Math.floor((Date.now() - t0) / 20000) % 3;
+      if (fase === 0) { accendi(luci[k % nL2], 900); k++; }
+      else if (fase === 1) { accendi(luci[Math.floor(Math.random() * nL2)], 600); if (Math.random() < 0.03) luci.forEach(function (l, i) { setTimeout(function () { accendi(l, 800); }, i % 2 ? 120 : 0); }); }
+      else if (Math.random() < 0.025) daPunto(Math.floor(Math.random() * nL2));
+    }, 120);
+    h.addEventListener('pointerdown', function (e) {
+      var r = h.getBoundingClientRect();
+      daPunto(Math.round((e.clientX - r.left) / r.width * (nL2 - 1)));
+    }, { passive: true });
   }
 
   // neve che si posa sui riquadri e in fondo allo schermo
