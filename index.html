@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.open-meteo.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guida sanitaria SHAPE · Sezione Sanitaria Italiana</title>
@@ -2186,7 +2186,7 @@ body.pg .pgbar2{flex-direction:column;align-items:center;gap:14px}
   <footer>
     <div class="flagbar" aria-hidden="true"><i></i><i></i><i></i></div>
     <span><b>Sezione Sanitaria Italiana · SHAPE</b><br>SHAPE Healthcare Facility, edificio 401, locali <span class="room">1B104</span> e <span class="room">1B113</span></span>
-    <div class="avv" id="avvertenze"><details class="avv-d"><summary>Avvertenze e privacy</summary><p><b>In caso di emergenza</b> chiama subito il <a href="tel:+3265443333">065 44 33 33</a> dentro SHAPE o il <a href="tel:112">112</a> fuori da SHAPE.</p><p>Meteo di Open Meteo; allerte dell'IRM, l'Istituto Reale Meteorologico belga, tramite MeteoAlarm, con qualche minuto di ritardo.</p><p><b>Privacy:</b> il sito non raccoglie dati personali: non ha moduli, non usa cookie né strumenti di tracciamento e non conta le visite. Meteo, copia per l'uso senza connessione e tessere digitali restano solo sul tuo telefono: per cancellarle elimina la tessera o i dati del sito dal browser. Il sito è ospitato da GitHub Pages, che registra gli indirizzi IP per motivi tecnici secondo la propria informativa.</p></details></div>
+    <div class="avv" id="avvertenze"><details class="avv-d"><summary>Avvertenze e privacy</summary><p><b>In caso di emergenza</b> chiama subito il <a href="tel:+3265443333">065 44 33 33</a> dentro SHAPE o il <a href="tel:112">112</a> fuori da SHAPE.</p><p>Meteo di Open Meteo: di solito arriva dal sito stesso; se il dato del sito è vecchio, il telefono lo chiede direttamente a Open Meteo per la sola posizione di SHAPE, senza cookie né dati personali. Allerte dell'IRM, l'Istituto Reale Meteorologico belga, tramite MeteoAlarm, con qualche minuto di ritardo.</p><p><b>Privacy:</b> il sito non raccoglie dati personali: non ha moduli, non usa cookie né strumenti di tracciamento e non conta le visite. Meteo, copia per l'uso senza connessione e tessere digitali restano solo sul tuo telefono: per cancellarle elimina la tessera o i dati del sito dal browser. Il sito è ospitato da GitHub Pages, che registra gli indirizzi IP per motivi tecnici secondo la propria informativa.</p></details></div>
     <span class="copyr">© 2026 Sezione Sanitaria Italiana · SHAPE. Tutti i diritti riservati · <span lang="en">All rights reserved</span>.</span>
   </footer>
 </div>
@@ -2347,9 +2347,17 @@ const W=[[[0],"☀️","🌙","sereno"],[[1],"🌤️","🌙","poco nuvoloso"],[
 function mostra(d){if(!d||d.t==null)return;const w=W.find(x=>x[0].includes(d.c))||[0,"🌡️","🌡️","meteo"];const t=Math.round(d.t);
   el.innerHTML=`<span class="mi" aria-hidden="true">${d.g?w[1]:w[2]}</span>${t}°C<span class="ml">SHAPE</span>`;
   el.setAttribute("aria-label",`Meteo a SHAPE: ${t} gradi, ${w[3]}`);el.title=`Meteo a SHAPE alle ${new Date(d.at||Date.now()).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}: ${t}°C, ${w[3]}${d.mx!=null?`. Oggi minima ${Math.round(d.mn)}°C, massima ${Math.round(d.mx)}°C`:""}`;el.hidden=false;if(window.allertaMeteo)allertaMeteo()}
-try{const c=JSON.parse(localStorage.getItem("meteo_shape")||"null");if(c&&Date.now()-c.at<12*3600e3)mostra(c)}catch(e){}
-function carica(){fetch("meteo.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||j.t==null||(j.ts&&Date.now()-Date.parse(j.ts)>12*3600e3))return;
-  const d={t:j.t,c:j.c,g:j.g===1||j.g===true,mx:j.mx,mn:j.mn,at:Date.parse(j.ts)||Date.now()};mostra(d);try{localStorage.setItem("meteo_shape",JSON.stringify(d))}catch(e){}}).catch(()=>{})}
+try{const c=pulito(JSON.parse(localStorage.getItem("meteo_shape")||"null"));if(c&&Date.now()-c.at<12*3600e3)mostra(c)}catch(e){}
+const num=v=>{v=Number(v);return isFinite(v)?v:null};
+function pulito(o){if(!o)return null;const t=num(o.t);if(t==null)return null;return{t,c:num(o.c)||0,g:!!o.g,mx:num(o.mx),mn:num(o.mn),at:num(o.at)||Date.now()}}
+/* riserva: se il file del sito è vecchio, il meteo si chiede direttamente a Open Meteo (posizione fissa di SHAPE, nessun cookie, nessun dato personale) */
+function daOpenMeteo(){return fetch("https://api.open-meteo.com/v1/forecast?latitude=50.502&longitude=3.983&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Europe%2FBrussels",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"})
+  .then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.current)return null;const c=j.current,dl=j.daily||{};return pulito({t:c.temperature_2m,c:c.weather_code,g:c.is_day===1,mx:(dl.temperature_2m_max||[])[0],mn:(dl.temperature_2m_min||[])[0],at:Date.now()})}).catch(()=>null)}
+async function carica(){let d=null;
+  try{const r=await fetch("meteo.json?t="+Date.now(),{cache:"no-store"});const j=r.ok?await r.json():null;if(j&&j.t!=null)d=pulito({t:j.t,c:j.c,g:j.g===1||j.g===true,mx:j.mx,mn:j.mn,at:Date.parse(j.ts)||0})}catch(e){}
+  if(!d||Date.now()-d.at>3600e3){const o=await daOpenMeteo();if(o)d=o}
+  if(!d||Date.now()-d.at>12*3600e3)return;
+  mostra(d);try{localStorage.setItem("meteo_shape",JSON.stringify(d))}catch(e){}}
 carica();setInterval(carica,15*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)carica()});
 })();
 
@@ -2483,5 +2491,6 @@ l.addEventListener('click',function(){apri(false);});
 document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target))apri(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){apri(false);b.focus();}});
 })();
-</script></body>
+</script><script src="natale.js" defer></script>
+</body>
 </html>

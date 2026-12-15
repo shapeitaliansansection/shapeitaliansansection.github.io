@@ -1,8 +1,8 @@
 // Funzionamento offline della guida SHAPE Healthcare Italian Section.
 // Le pagine si scaricano sempre aggiornate dalla rete; se la rete manca si usa la copia salvata.
-const VERSIONE = 'shi-2026-12-07g';
+const VERSIONE = 'shi-2026-12-15a';
 const BASE = [
-  './', 'index.html', 'tessera.html', 'jsbarcode.min.js', 'manifest.webmanifest',
+  './', 'index.html', 'tessera.html', 'jsbarcode.min.js', 'natale.js', 'manifest.webmanifest',
   'emergenza.vcf', 'kennedy.vcf', 'sezione.vcf',
   'logo_sezione_sanitaria.jpg', 'edificio_401_SHF.jpg', 'favicon.png',
   'icon-192.png', 'icon-512.png',
