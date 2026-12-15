@@ -211,14 +211,29 @@
     var y = bar ? bar.offsetTop + bar.offsetHeight + (piccolo ? -2 : 6) : 70;
     sv.style.cssText = 'position:absolute;top:' + y + 'px;left:0;pointer-events:none;z-index:1;opacity:.85';
     var col = '#ffe9a8';
-    [0, 34, 68].forEach(function (x) {
-      sv.appendChild(svgEl('path', { d: 'M' + (x + 4) + ' 26 l14 -6 l8 2 l-2 4 l-8 2 l-2 8 h-3 l1 -7 l-6 2 l-1 7 h-3 l1 -8 z M' + (x + 22) + ' 20 l3 -8 m-1 3 l-4 -3 m4 3 l4 -4', fill: col, stroke: col, 'stroke-width': '1.4', 'stroke-linecap': 'round' }));
+    // renne rivolte a sinistra, nel verso in cui vola la slitta: testa e corna davanti, corna che salgono verso l'alto e all'indietro
+    [0, 32, 64].forEach(function (x) {
+      function X(v) { return x + v; }
+      var g = svgEl('g', { stroke: col, 'stroke-width': '1.6', 'stroke-linecap': 'round', fill: 'none' });
+      g.appendChild(svgEl('ellipse', { cx: X(17), cy: 30, rx: 9, ry: 4.2, fill: col, stroke: 'none' }));
+      g.appendChild(svgEl('path', { d: 'M' + X(11) + ' 33 l-2 7 M' + X(14) + ' 33 l1 7 M' + X(21) + ' 33 l-1 7 M' + X(24) + ' 33 l2 7' }));
+      g.appendChild(svgEl('path', { d: 'M' + X(10) + ' 28 L' + X(6) + ' 20', 'stroke-width': '3' }));
+      g.appendChild(svgEl('ellipse', { cx: X(4.5), cy: 18.5, rx: 3.6, ry: 2.3, fill: col, stroke: 'none' }));
+      g.appendChild(svgEl('path', { d: 'M' + X(6) + ' 16.5 L' + X(8) + ' 9 L' + X(11) + ' 6 M' + X(7.2) + ' 12 L' + X(10.5) + ' 11 M' + X(4.5) + ' 16.5 L' + X(5) + ' 10 L' + X(7.5) + ' 7' }));
+      g.appendChild(svgEl('path', { d: 'M' + X(26) + ' 28 l2.5 -2.5' }));
+      sv.appendChild(g);
     });
-    sv.appendChild(svgEl('path', { d: 'M96 30 C 110 28 120 28 132 30', stroke: col, 'stroke-width': '1', fill: 'none' }));
-    sv.appendChild(svgEl('path', { d: 'M132 18 h40 l8 -10 h4 l-6 18 h-46 z M128 32 h56 q8 0 10 -6', fill: 'none', stroke: col, 'stroke-width': '2.2', 'stroke-linecap': 'round' }));
-    sv.appendChild(svgEl('path', { d: 'M134 18 h38 l7 -9 h3 l-5 16 h-43 z', fill: '#c62828' }));
-    sv.appendChild(svgEl('circle', { cx: '160', cy: '8', r: '5', fill: '#c62828' }));
-    sv.appendChild(svgEl('circle', { cx: '160', cy: '4', r: '2.4', fill: '#fff' }));
+    sv.appendChild(svgEl('circle', { cx: '2', cy: '18.6', r: '1.6', fill: '#e53935' }));
+    sv.appendChild(svgEl('path', { d: 'M8 28 L134 27', stroke: col, 'stroke-width': '0.9', fill: 'none' }));
+    sv.appendChild(svgEl('path', { d: 'M136 22 h40 l8 -12 h4 l-6 22 h-46 z', fill: '#c62828', stroke: col, 'stroke-width': '1.6', 'stroke-linejoin': 'round' }));
+    sv.appendChild(svgEl('path', { d: 'M198 38 h-62 q-8 0 -10 -7', fill: 'none', stroke: col, 'stroke-width': '2.2', 'stroke-linecap': 'round' }));
+    sv.appendChild(svgEl('path', { d: 'M146 32 v6 M176 32 v6', stroke: col, 'stroke-width': '1.6' }));
+    sv.appendChild(svgEl('ellipse', { cx: '162', cy: '20', rx: '6.5', ry: '5', fill: '#c62828', stroke: col, 'stroke-width': '0.8' }));
+    sv.appendChild(svgEl('circle', { cx: '162', cy: '11.5', r: '3.6', fill: '#f2c9a5' }));
+    sv.appendChild(svgEl('ellipse', { cx: '162', cy: '14.5', rx: '3.4', ry: '2.4', fill: '#fff' }));
+    sv.appendChild(svgEl('path', { d: 'M158.2 9.5 Q161 1 166.5 5 L165.8 9.5 z', fill: '#c62828' }));
+    sv.appendChild(svgEl('rect', { x: '157.8', y: '8.6', width: '8.4', height: '1.8', rx: '0.9', fill: '#fff' }));
+    sv.appendChild(svgEl('circle', { cx: '166.6', cy: '4.6', r: '1.5', fill: '#fff' }));
     h.appendChild(sv);
     function vola() {
       var w = h.clientWidth;
