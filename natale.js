@@ -1,4 +1,4 @@
-/* Tema natalizio della Guida sanitaria SHAPE: fiocchi di neve, stelline, lucine e auguri della Sezione.
+/* Tema natalizio della Guida sanitaria SHAPE: fiocchi di neve, stelline, lucine, auguri della Sezione, neve che si posa, slitta di Babbo Natale e fiocchi al tocco.
    Si attiva da solo dal 1 dicembre al 6 gennaio. Nessun dato raccolto, nessuna risorsa esterna.
    Rispetta l'impostazione "riduci movimento" del telefono e si ferma quando la scheda non è visibile. */
 (function () {
@@ -13,7 +13,7 @@
   cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000';
   var cx = cv.getContext('2d');
   if (!cx) return;
-  var W = 0, H = 0, R = 1, fiocchi = [], stelle = [], anim = 0, ultimo = 0;
+  var W = 0, H = 0, R = 1, fiocchi = [], stelle = [], scoppi = [], anim = 0, ultimo = 0;
 
   function misura() {
     R = Math.min(window.devicePixelRatio || 1, 2);
@@ -80,6 +80,13 @@
       cx.fill();
       cx.stroke();
     }
+    for (var q = scoppi.length - 1; q >= 0; q--) {
+      var b = scoppi[q];
+      b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 0.06 * dt; b.vx *= 0.985; b.v -= 0.012 * dt;
+      if (b.v <= 0) { scoppi.splice(q, 1); continue; }
+      cx.globalAlpha = Math.min(1, b.v);
+      cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, Math.PI * 2); cx.fill(); cx.stroke();
+    }
     cx.globalAlpha = 1;
     cx.shadowBlur = 0;
     if (!fermo) anim = requestAnimationFrame(disegna);
@@ -97,13 +104,15 @@
     // auguri della Sezione con agrifoglio
     var a = document.createElement('div');
     a.setAttribute('role', 'note');
-    a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 10px;font-size:15px;color:#ffe9a8;position:relative;z-index:1';
+    a.style.cssText = 'display:block;text-align:center;margin:4px auto 10px;padding:0 12px;max-width:640px;font-size:15px;line-height:1.4;color:#ffe9a8;position:relative;z-index:1';
     var ico = svgEl('svg', { width: '34', height: '24', viewBox: '0 0 34 24', 'aria-hidden': 'true' });
     ico.appendChild(svgEl('path', { d: 'M4 14c4-8 10-10 14-6-3 0-4 2-3 4-3-1-5 0-6 3-1-2-3-2-5-1z', fill: '#2e8b57' }));
     ico.appendChild(svgEl('path', { d: 'M30 14c-4-8-10-10-14-6 3 0 4 2 3 4 3-1 5 0 6 3 1-2 3-2 5-1z', fill: '#3aa36a' }));
     [[15, 15, '#d32f2f'], [19.5, 16, '#e53935'], [17, 11.5, '#c62828']].forEach(function (b) { ico.appendChild(svgEl('circle', { cx: b[0], cy: b[1], r: 3, fill: b[2] })); });
+    ico.style.cssText = 'display:inline-block;vertical-align:middle;margin-right:8px';
     var t = document.createElement('span');
     t.textContent = 'Buone Feste dalla Sezione Sanitaria Italiana';
+    t.style.cssText = 'vertical-align:middle;text-align:center';
     a.appendChild(ico); a.appendChild(t);
 
     // lucine sul bordo inferiore della fascia
@@ -130,9 +139,85 @@
       l.animate([{ opacity: 0.35 }, { opacity: 1, offset: 0.4 }, { opacity: 0.35 }], { duration: 2400, iterations: Infinity, delay: (i % 3) * 800 });
     });
   }
+
+  // neve che si posa sui riquadri e in fondo allo schermo
+  function nevePosata() {
+    var main = document.querySelector('main') || document.body, n = 0;
+    var tutti = main.querySelectorAll('section, article, div, a');
+    for (var i = 0; i < tutti.length && n < 14; i++) {
+      var e = tutti[i], cs = getComputedStyle(e), r = e.getBoundingClientRect();
+      if (r.width < 200 || r.height < 44 || r.height > 420 || parseFloat(cs.borderTopLeftRadius) < 10) continue;
+      if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.position === 'fixed' || cs.position === 'sticky') continue;
+      if (e.parentElement && e.parentElement.closest('[data-neve]')) continue;
+      e.setAttribute('data-neve', '1');
+      if (cs.position === 'static') e.style.position = 'relative';
+      var c = document.createElement('span');
+      c.setAttribute('aria-hidden', 'true');
+      c.style.cssText = 'position:absolute;left:14px;right:14px;top:-4px;height:8px;border-radius:8px 8px 5px 5px;background:#fff;box-shadow:0 1px 2px rgba(96,135,186,.55);pointer-events:none;z-index:2;opacity:0;transition:opacity 4s ease';
+      e.appendChild(c);
+      (function (c, k) { setTimeout(function () { c.style.opacity = '1'; }, fermo ? 0 : 1500 + k * 700); })(c, n);
+      n++;
+    }
+    var nav = document.getElementById('bnav');
+    var cu = document.createElementNS(NS, 'svg');
+    cu.setAttribute('viewBox', '0 0 1000 30'); cu.setAttribute('preserveAspectRatio', 'none'); cu.setAttribute('aria-hidden', 'true');
+    cu.appendChild(svgEl('path', { d: 'M0 30V14 Q40 4 90 12 T190 10 T300 13 T420 8 T540 12 T660 9 T780 13 T900 8 T1000 12 V30z', fill: '#fff' }));
+    cu.appendChild(svgEl('path', { d: 'M0 14 Q40 4 90 12 T190 10 T300 13 T420 8 T540 12 T660 9 T780 13 T900 8 T1000 12', stroke: 'rgba(96,135,186,.55)', fill: 'none' }));
+    var alto = nav ? nav.getBoundingClientRect().height : 0;
+    cu.style.cssText = 'position:fixed;left:0;right:0;width:100%;height:0;bottom:' + (alto ? alto - 3 : 0) + 'px;pointer-events:none;z-index:2147482999;transition:height 60s linear';
+    document.body.appendChild(cu);
+    setTimeout(function () { cu.style.height = '16px'; }, fermo ? 0 : 400);
+    if (fermo) cu.style.height = '16px';
+  }
+
+  // slitta di Babbo Natale che attraversa la fascia blu ogni tanto
+  function slitta() {
+    var h = document.querySelector('header');
+    if (!h || fermo) return;
+    var sv = svgEl('svg', { viewBox: '0 0 220 50', width: '150', height: '34', 'aria-hidden': 'true' });
+    var bar = h.querySelector('.hbar'), piccolo = h.clientWidth < 600;
+    if (piccolo) { sv.setAttribute('width', '104'); sv.setAttribute('height', '24'); }
+    var y = bar ? bar.offsetTop + bar.offsetHeight + (piccolo ? -2 : 6) : 70;
+    sv.style.cssText = 'position:absolute;top:' + y + 'px;left:0;pointer-events:none;z-index:1;opacity:.85';
+    var col = '#ffe9a8';
+    [0, 34, 68].forEach(function (x) {
+      sv.appendChild(svgEl('path', { d: 'M' + (x + 4) + ' 26 l14 -6 l8 2 l-2 4 l-8 2 l-2 8 h-3 l1 -7 l-6 2 l-1 7 h-3 l1 -8 z M' + (x + 22) + ' 20 l3 -8 m-1 3 l-4 -3 m4 3 l4 -4', fill: col, stroke: col, 'stroke-width': '1.4', 'stroke-linecap': 'round' }));
+    });
+    sv.appendChild(svgEl('path', { d: 'M96 30 C 110 28 120 28 132 30', stroke: col, 'stroke-width': '1', fill: 'none' }));
+    sv.appendChild(svgEl('path', { d: 'M132 18 h40 l8 -10 h4 l-6 18 h-46 z M128 32 h56 q8 0 10 -6', fill: 'none', stroke: col, 'stroke-width': '2.2', 'stroke-linecap': 'round' }));
+    sv.appendChild(svgEl('path', { d: 'M134 18 h38 l7 -9 h3 l-5 16 h-43 z', fill: '#c62828' }));
+    sv.appendChild(svgEl('circle', { cx: '160', cy: '8', r: '5', fill: '#c62828' }));
+    sv.appendChild(svgEl('circle', { cx: '160', cy: '4', r: '2.4', fill: '#fff' }));
+    h.appendChild(sv);
+    function vola() {
+      var w = h.clientWidth;
+      sv.animate([{ transform: 'translate(' + (w + 20) + 'px,0)' }, { transform: 'translate(' + (w * 0.5) + 'px,-14px)' }, { transform: 'translate(-180px,6px)' }],
+        { duration: 14000, easing: 'linear' });
+    }
+    sv.style.transform = 'translate(-200px,0)';
+    setTimeout(vola, 6000);
+    setInterval(function () { if (!document.hidden) vola(); }, 50000);
+  }
+
+  // un tocco sulla fascia blu fa uscire una manciata di fiocchi
+  function tocchi() {
+    var h = document.querySelector('header');
+    if (!h || fermo) return;
+    h.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('a,button,input,label')) return;
+      for (var i = 0; i < 14; i++) {
+        var ang = Math.random() * Math.PI * 2, vel = 1.5 + Math.random() * 2.5;
+        scoppi.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel - 1.5, r: 1.5 + Math.random() * 2, v: 1.2 });
+      }
+      if (scoppi.length > 120) scoppi.splice(0, scoppi.length - 120);
+    }, { passive: true });
+  }
   function avvia() {
     if (!document.body) return;
     try { decoraIntestazione(); } catch (e) {}
+    try { slitta(); } catch (e) {}
+    try { tocchi(); } catch (e) {}
+    setTimeout(function () { try { nevePosata(); } catch (e) {} }, 800);
     document.body.appendChild(cv);
     misura();
     window.addEventListener('resize', function () { misura(); if (fermo) disegna(0); });
