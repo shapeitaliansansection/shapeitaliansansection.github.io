@@ -157,7 +157,7 @@
   function nevePosata() {
     var main = document.querySelector('main') || document.body, n = 0;
     var tutti = main.querySelectorAll('section, article, div, a');
-    for (var i = 0; i < tutti.length && n < 14; i++) {
+    for (var i = 0; i < tutti.length && n < 20; i++) {
       var e = tutti[i], cs = getComputedStyle(e), r = e.getBoundingClientRect();
       if (r.width < 200 || r.height < 44 || r.height > 420 || parseFloat(cs.borderTopLeftRadius) < 10) continue;
       if (cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.position === 'fixed' || cs.position === 'sticky') continue;
@@ -170,6 +170,24 @@
       e.appendChild(c);
       (function (c, k) { setTimeout(function () { c.style.opacity = '1'; }, fermo ? 0 : 1500 + k * 700); })(c, n);
       n++;
+    }
+    // cappellini di neve su tasti, icone e riquadri piccoli (fascia blu e barra in basso comprese)
+    var piccoli = document.querySelectorAll('header a, header button, header .meteo, header .hlogo, main a, main button, main .ic, main .si, #bnav a, #bnav button'), m = 0;
+    for (var j = 0; j < piccoli.length && m < 60; j++) {
+      var p = piccoli[j], ps = getComputedStyle(p), pr = p.getBoundingClientRect();
+      if (pr.width < 32 || pr.width > 340 || pr.height < 26 || pr.height > 130) continue;
+      if (parseFloat(ps.borderTopLeftRadius) < 8 || (ps.backgroundColor === 'rgba(0, 0, 0, 0)' && ps.backgroundImage === 'none') || ps.display === 'none') continue;
+      if (p.hasAttribute('data-neve')) continue;
+      p.setAttribute('data-neve', '2');
+      if (ps.position === 'static') p.style.position = 'relative';
+      var dentro = ps.overflow !== 'visible' || ps.overflowY !== 'visible';
+      var tondo = parseFloat(ps.borderTopLeftRadius) >= pr.width / 2 - 1;
+      var cap = document.createElement('span');
+      cap.setAttribute('aria-hidden', 'true');
+      cap.style.cssText = 'position:absolute;left:' + (tondo ? '22%' : '10px') + ';right:' + (tondo ? '22%' : '10px') + ';top:' + (dentro ? '0' : '-3px') + ';height:6px;border-radius:6px 6px 4px 4px;background:#fff;box-shadow:0 1px 2px rgba(96,135,186,.55);pointer-events:none;z-index:3;opacity:0;transition:opacity 3s ease';
+      p.appendChild(cap);
+      (function (c, k) { setTimeout(function () { c.style.opacity = '1'; }, fermo ? 0 : 3000 + k * 400); })(cap, m);
+      m++;
     }
     var nav = document.getElementById('bnav');
     var cu = document.createElementNS(NS, 'svg');
