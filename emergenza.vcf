@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N:SHAPE;Emergenza;;;
+FN:Emergenza SHAPE
+ORG:SHAPE Joint Police Desk
+TEL;TYPE=WORK,VOICE,PREF:+3265443333
+TEL;TYPE=WORK,VOICE:+3265443334
+NOTE:Emergenze all'interno di SHAPE\, sanitarie e non. Primo numero: servizio in inglese. Secondo numero: servizio in francese. All'interno di SHAPE non chiamare direttamente il 112. Fuori da SHAPE: 112.
+END:VCARD
