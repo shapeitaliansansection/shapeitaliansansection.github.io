@@ -58,7 +58,10 @@ jobs:
               if c in (404, 410) or c >= 500:
                   time.sleep(20)
                   c2 = prova(u)
-                  if c2 in (404, 410) or c2 >= 500:
+                  if c2 == 503:
+                      # 503 vuol dire sito in manutenzione o momentaneamente non disponibile: il link non è sbagliato, si annota soltanto.
+                      print(f"::notice::{u} in manutenzione (risposta 503), non segnalato come link rotto")
+                  elif c2 in (404, 410) or c2 >= 500:
                       rotti.append(f"{u} (risposta {c2 or 'nessuna'}) in {', '.join(sorted(dove))}")
           ora = datetime.datetime.now(datetime.timezone.utc)
           # meteo.json contiene l'ora dell'ultimo aggiornamento (ts); allerte.json cambia solo quando cambia l'allerta,
