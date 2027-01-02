@@ -1,7 +1,7 @@
 {
  "https://airallergy.sciensano.be/": {
   "h": "d1c588299621aa3e294e7e196d971ea6ce714e2e3272f565c8b0d0afeb7669f3",
-  "serie": 1,
+  "serie": 0,
   "ultimo": "2027-01-01"
  },
  "https://apps.apple.com/it/app/traduci/id1514844618": {
@@ -52,15 +52,15 @@
   "serie": 0
  },
  "https://www.dentistedegarde.be/": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "499799fd9369aa08c00bb1e7dfbe0e53c719840490d501f67de2487e3ce10fb3",
   "serie": 0
  },
  "https://www.esteri.it/it/servizi-opportunita/italiani-all-estero/spid/": {
-  "bloccata": "2027-01-01"
+  "bloccata": "2027-01-02"
  },
  "https://www.famhp.be/en/human_use/particular_products/specially_reglemented_substances/narcotics_psychotropics/informations_pour_les_voyageurs": {
-  "bloccata": "2027-01-01"
+  "bloccata": "2027-01-02"
  },
  "https://www.helora.be/hopitaux/services-medicaux/gynecologie-et-obstetrique-maternite": {
   "h": "618092fc710b2eb34fa1d0c7c0c945cb96050e44272de8cecc48e5d5fa9e99bc",
@@ -74,15 +74,15 @@
  },
  "https://www.italian-psychologist.com/": {
   "dinamica": true,
-  "h": "177f6009abdfc6be59b00741eb432c82cd692658ee20b5bd7ed426ec98b7bc0d",
-  "serie": 61,
-  "ultimo": "2027-01-01"
+  "h": "287476f432697012b9650e6c5bed80bb17bf0b3207f1e0609f881b277229c259",
+  "serie": 62,
+  "ultimo": "2027-01-02"
  },
  "https://www.meteo.be/fr/meteo/avertissements/carte-de-belgique": {
   "dinamica": true,
-  "h": "53b402e4d39c982eadcfdabb16671c4d70cb46dfdfe72cfc5874eed9d8412b36",
-  "serie": 4,
-  "ultimo": "2027-01-01"
+  "h": "5ceacddbc139027223796985967ef8b98d588d0c4336148a4e06583bc5ace2ad",
+  "serie": 5,
+  "ultimo": "2027-01-02"
  },
  "https://www.meteo.be/fr/meteo/avertissements/explications-avertissements": {
   "h": "64b68ae4f94f39d719e6d11f6bc58c21113c9f8e6ebfe314e2f093f203725348",
@@ -94,9 +94,9 @@
  },
  "https://www.myconsultation.be/it/s/psicologo/": {
   "dinamica": true,
-  "h": "8b8ea3401be5662f2ecd77a2a832b9836430c8bcbf9c8e308d3c5c2bb9110ae3",
-  "serie": 6,
-  "ultimo": "2027-01-01"
+  "h": "26e7be7fa6248d37fd96806467ad2bf9e8552ccb3d0153ecb4bd6c9674c8a7f6",
+  "serie": 7,
+  "ultimo": "2027-01-02"
  },
  "https://www.one.be/public/": {
   "bloccata": "2026-12-26",
@@ -107,7 +107,7 @@
  },
  "https://www.partenamut.be/fr/assurances-sante/couverture-de-base": {
   "h": "977b7c8c9f356c7c63092e4379354a1302a5743f6f15f12c41b1c3902c5a44ac",
-  "serie": 2,
+  "serie": 0,
   "ultimo": "2027-01-01"
  },
  "https://www.partenamut.be/fr/prevention-et-depistages/controle-dentiste": {
@@ -169,7 +169,7 @@
   "ultimo": "2026-12-31"
  },
  "https://www.patronatoacli.be/it/sanita--": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "eda9b77c079e9557ed5d610cb98e3a0d8ea1dc67221df2f50d07f5c80ab1fe28",
   "serie": 0
  },
@@ -184,30 +184,30 @@
   "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/assistenza-sanitaria-paesi-extra-ue/se-parto-perguida-interattiva/": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "23e28f5e89a0c0b2e82b3a00589e6a066a2cfcb3caea2f4223ff7155ed1f102f",
   "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/adolescenti-11-18-anni/": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "fa22f94d46f668d64ce3cd9929d73f9642d64a671ecbef828491f2f55e0d4430",
   "serie": 1,
   "ultimo": "2026-12-26"
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/adulti-19-60-anni/": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "fa22f94d46f668d64ce3cd9929d73f9642d64a671ecbef828491f2f55e0d4430",
   "serie": 1,
   "ultimo": "2026-12-26"
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/bambini-1-2-anni/": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "fa22f94d46f668d64ce3cd9929d73f9642d64a671ecbef828491f2f55e0d4430",
   "serie": 1,
   "ultimo": "2026-12-26"
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/calendario-di-vaccinazione-e-di-immunizzazione-passiva/": {
-  "bloccata": "2027-01-01"
+  "bloccata": "2027-01-02"
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/calendario-vaccinale/": {
   "bloccata": "2026-12-29",
@@ -215,18 +215,18 @@
   "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/donne-eta-fertile-e-gravidanza/": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "fa22f94d46f668d64ce3cd9929d73f9642d64a671ecbef828491f2f55e0d4430",
   "serie": 1,
   "ultimo": "2026-12-26"
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/legge-vaccini/": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "486ba3414765dca0bc2855fa2b5f2645273c26045db07466ec070463d21dddcd",
   "serie": 0
  },
  "https://www.salute.gov.it/new/it/tema/vaccinazioni/persone-di-eta-60-anni/": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "0794e00cc4849123513518b54bda8bdde18567e221645c41b9431088f4624375",
   "serie": 0
  },
@@ -251,7 +251,7 @@
   "ultimo": "2026-11-06"
  },
  "https://www.viaggiaresicuri.it/find-country/country/BEL": {
-  "bloccata": "2027-01-01",
+  "bloccata": "2027-01-02",
   "h": "1213c72fbc71404c9b35212c3ae1200af408bb800b8ba6bd1ea01291d1e2f314",
   "serie": 0
  }
